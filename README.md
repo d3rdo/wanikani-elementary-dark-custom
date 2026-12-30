@@ -22,7 +22,10 @@ Customized dark theme for [WaniKani](https://www.wanikani.com), based on [Everes
 ## Install
 
 1. Install [Stylus](https://add0n.com/stylus.html) in your browser.
-2. Open [`WaniKani-ElementaryDark-Custom.user.css`](./WaniKani-ElementaryDark-Custom.user.css) (raw URL) or paste its contents into a new UserCSS style in Stylus for `www.wanikani.com`.
+2. Install the UserCSS file:
+   - Direct raw link: <https://raw.githubusercontent.com/d3rdo/wanikani-elementary-dark-custom/main/WaniKani-ElementaryDark-Custom.user.css>
+   - Or download the latest versioned file from [Releases](https://github.com/d3rdo/wanikani-elementary-dark-custom/releases).
+   - Or paste the contents into a new UserCSS style in Stylus for `www.wanikani.com`.
 3. Make sure the style shows the gear icon (⚙️) in the Stylus popup — click it to configure:
    - **Subject colors (Radicals / Kanji / Vocabulary)**
    - **Widget headers & cards**
