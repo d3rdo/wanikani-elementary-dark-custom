@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         WaniKani Elementary Dark
 @namespace    github.com/openstyles/stylus
-@version      3.1.25
+@version      3.1.26
 @preprocessor uso
 @license      MIT
 @description  Dark theme for the WaniKani domain (custom fork with canonical colors, contrast and widget controls)
@@ -2762,6 +2762,40 @@
     }
     html body #ss_quiz .summary .wrong {
         color: #ff6b6b;
+    }
+
+    /* ===== Extension compatibility: Advanced Context Sentence ===== */
+    html body a.recognized,
+    html body .context-sentence-group a.recognized,
+    html body .context-sentences a.recognized,
+    html body .subject-collocations a.recognized {
+        color: var(--USER-kanji, #FF00AA) !important;
+    }
+    html body a.recognized:hover,
+    html body a.recognized:focus,
+    html body .context-sentence-group a.recognized:hover,
+    html body .context-sentence-group a.recognized:focus,
+    html body .context-sentences a.recognized:hover,
+    html body .context-sentences a.recognized:focus,
+    html body .subject-collocations a.recognized:hover,
+    html body .subject-collocations a.recognized:focus {
+        color: color-mix(in srgb, var(--USER-kanji, #FF00AA), white 20%) !important;
+    }
+    html body a.unrecognized,
+    html body .context-sentence-group a.unrecognized,
+    html body .context-sentences a.unrecognized,
+    html body .subject-collocations a.unrecognized {
+        color: var(--USER-text-grayed, #bbbbbb) !important;
+    }
+    html body a.unrecognized:hover,
+    html body a.unrecognized:focus,
+    html body .context-sentence-group a.unrecognized:hover,
+    html body .context-sentence-group a.unrecognized:focus,
+    html body .context-sentences a.unrecognized:hover,
+    html body .context-sentences a.unrecognized:focus,
+    html body .subject-collocations a.unrecognized:hover,
+    html body .subject-collocations a.unrecognized:focus {
+        color: var(--USER-text, #eeeeee) !important;
     }
 
     /* ===== Extension compatibility: Level Duration 2 ===== */

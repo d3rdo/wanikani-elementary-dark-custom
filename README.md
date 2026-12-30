@@ -15,6 +15,7 @@ customized dark theme for [wanikani](https://www.wanikani.com), based on [everes
 - extension compatibility:
   - self-study quiz (dark modal, inputs, selects, summary)
   - reorder omega (removes stray text-shadow from `preset:` button)
+  - advanced context sentence (recognized kanji highlights follow selected palette/contrast)
   - level duration 2 (removes white text-shadow)
   - wanikani open framework scripts menu & settings dialogs
 - dark account dropdown caret in global header
