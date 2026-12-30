@@ -1,49 +1,49 @@
-# WaniKani Elementary Dark — Custom Fork
+# wanikani elementary dark — custom fork
 
-Customized dark theme for [WaniKani](https://www.wanikani.com), based on [Everesh/WaniKani-ElementaryDark](https://github.com/Everesh/WaniKani-ElementaryDark).
+customized dark theme for [wanikani](https://www.wanikani.com), based on [everesh/wanikani-elementary-dark](https://github.com/Everesh/WaniKani-ElementaryDark).
 
-## Features
+## features
 
-- Canonical WaniKani subject colors by default (Radical `#00AAFF`, Kanji `#FF00AA`, Vocabulary `#AA00FF`)
-- Subject palette switch: **Canonical**, **Soft muted** (less bright, white text), **Classic**, or **Custom**
-- Lessons & Reviews cards/header badges in canonical colors by default; extra **Soft muted cards** option
-- Neutral dark Review Forecast header by default (no arbitrary red)
-- Pleasant green Review Forecast graph bars and profile progress bars (`#35a753`) with color pickers
-- Vanilla-style Item Spread rows and separate rounded pills
-- Vanilla-like Meaning / Reading sections (sizes, labels, highlights) adapted for dark mode
-- Global **Text contrast** setting: Very low / Low / Normal / High / Maximum
-- Extension compatibility:
-  - Self-Study Quiz (dark modal, inputs, selects, summary)
-  - Reorder Omega (removes stray text-shadow from `Preset:` button)
-  - Level Duration 2 (removes white text-shadow)
-  - WaniKani Open Framework scripts menu & settings dialogs
-- Dark account dropdown caret in global header
+- canonical wanikani subject colors by default (radical `#00AAFF`, kanji `#FF00AA`, vocabulary `#AA00FF`)
+- subject palette switch: **canonical**, **soft muted** (less bright, white text), **classic**, or **custom**
+- lessons & reviews cards/header badges in canonical colors by default; extra **soft muted cards** option
+- neutral dark review forecast header by default (no arbitrary red)
+- pleasant green review forecast graph bars and profile progress bars (`#35a753`) with color pickers
+- vanilla-style item spread rows and separate rounded pills
+- vanilla-like meaning / reading sections (sizes, labels, highlights) adapted for dark mode
+- global **text contrast** setting: very low / low / normal / high / maximum
+- extension compatibility:
+  - self-study quiz (dark modal, inputs, selects, summary)
+  - reorder omega (removes stray text-shadow from `preset:` button)
+  - level duration 2 (removes white text-shadow)
+  - wanikani open framework scripts menu & settings dialogs
+- dark account dropdown caret in global header
 
-## Install
+## install
 
-1. Install [Stylus](https://add0n.com/stylus.html) in your browser.
-2. Install the UserCSS file:
-   - Direct raw link: <https://raw.githubusercontent.com/d3rdo/wanikani-elementary-dark-custom/main/WaniKani-ElementaryDark-Custom.user.css>
-   - Or download the latest versioned file from [Releases](https://github.com/d3rdo/wanikani-elementary-dark-custom/releases).
-   - Or paste the contents into a new UserCSS style in Stylus for `www.wanikani.com`.
-3. Make sure the style shows the gear icon (⚙️) in the Stylus popup — click it to configure:
-   - **Subject colors (Radicals / Kanji / Vocabulary)**
-   - **Widget headers & cards**
-   - **Text contrast (all site text)**
-   - color pickers and **Open Framework integration**
+1. install [stylus](https://add0n.com/stylus.html) in your browser.
+2. install the usercss file:
+   - direct raw link: <https://raw.githubusercontent.com/d3rdo/wanikani-elementary-dark-custom/main/WaniKani-ElementaryDark-Custom.user.css>
+   - or download the latest versioned file from [releases](https://github.com/d3rdo/wanikani-elementary-dark-custom/releases).
+   - or paste the contents into a new usercss style in stylus for `www.wanikani.com`.
+3. make sure the style shows the gear icon (⚙️) in the stylus popup — click it to configure:
+   - **subject colors (radicals / kanji / vocabulary)**
+   - **widget headers & cards**
+   - **text contrast (all site text)**
+   - color pickers and **open framework integration**
 
-If you have the old plain-CSS copy installed, disable/remove it and keep the UserCSS copy with the gear icon.
+if you have the old plain-css copy installed, disable/remove it and keep the usercss copy with the gear icon.
 
-## Settings overview
+## settings overview
 
-| Setting | Options |
+| setting | options |
 |---|---|
-| Subject colors | Canonical WaniKani, Soft muted, Classic Elementary Dark, Custom |
-| Widget headers & cards | Canonical cards + neutral Forecast, Soft muted cards, Neutral dark, Custom single color, Brand Forecast, Semantic pickers |
-| Text contrast | Normal, Very low, Low, High, Maximum |
-| Color pickers | Radical / Kanji / Vocabulary, Header, Brand / Forecast, Lessons, Reviews, Review Forecast bars, Progress bars |
-| Open Framework integration | Adaptive, Force, None |
+| subject colors | canonical wanikani, soft muted, classic elementary dark, custom |
+| widget headers & cards | canonical cards + neutral forecast, soft muted cards, neutral dark, custom single color, brand forecast, semantic pickers |
+| text contrast | normal, very low, low, high, maximum |
+| color pickers | radical / kanji / vocabulary, header, brand / forecast, lessons, reviews, review forecast bars, progress bars |
+| open framework integration | adaptive, force, none |
 
-## Credits
+## credits
 
-Original theme: [Everesh/WaniKani-ElementaryDark](https://github.com/Everesh/WaniKani-ElementaryDark) (MIT).
+original theme: [everesh/wanikani-elementary-dark](https://github.com/Everesh/WaniKani-ElementaryDark) (mit).
