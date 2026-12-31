@@ -8,6 +8,7 @@ also supports the official blog at [blog.wanikani.com](https://blog.wanikani.com
 
 - canonical wanikani subject colors by default (radical `#00AAFF`, kanji `#FF00AA`, vocabulary `#AA00FF`)
 - subject palette switch: **canonical**, **soft muted** (less bright, white text), **classic**, or **custom**
+- palette automatically applies to lessons/reviews colors (header badges, cards, accents) across the site
 - lessons & reviews cards/header badges in canonical colors by default; extra **soft muted cards** option
 - neutral dark review forecast header by default (no arbitrary red)
 - pleasant green review forecast graph bars and profile progress bars (`#35a753`) with color pickers

@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         WaniKani Elementary Dark
 @namespace    github.com/openstyles/stylus
-@version      3.1.30
+@version      3.1.31
 @preprocessor uso
 @license      MIT
 @description  Dark theme for the WaniKani domain (custom fork with canonical colors, contrast and widget controls)
@@ -15,6 +15,8 @@
   --USER-radical: #00AAFF;
   --USER-kanji: #FF00AA;
   --USER-vocab: #AA00FF;
+  --USER-lesson: var(--ED-lesson-picker, #FF00AA);
+  --USER-review: var(--ED-review-picker, #00AAFF);
   --ED-subject-fg: var(--USER-text, #eeeeee);
   --ED-subject-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
   EOT;
@@ -22,6 +24,8 @@
   --USER-radical: #2E94D1;
   --USER-kanji: #D14596;
   --USER-vocab: #8F4FD4;
+  --USER-lesson: #D14596;
+  --USER-review: #2E94D1;
   --ED-subject-fg: var(--USER-text, #eeeeee);
   --ED-subject-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
   EOT;
@@ -29,6 +33,8 @@
   --USER-radical: #56638a;
   --USER-kanji: #9c4644;
   --USER-vocab: #58896f;
+  --USER-lesson: #9c4644;
+  --USER-review: #56638a;
   --ED-subject-fg: var(--USER-text, #eeeeee);
   --ED-subject-shadow: none;
   EOT;
@@ -36,6 +42,8 @@
   --USER-radical: var(--ED-custom-radical, #00AAFF);
   --USER-kanji: var(--ED-custom-kanji, #FF00AA);
   --USER-vocab: var(--ED-custom-vocab, #AA00FF);
+  --USER-lesson: var(--ED-custom-kanji, #FF00AA);
+  --USER-review: var(--ED-custom-radical, #00AAFF);
   --ED-subject-fg: var(--USER-text, #eeeeee);
   --ED-subject-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
   EOT;
@@ -63,6 +71,8 @@
   --ED-review-card-count-text: var(--USER-text-inv, #151515);
   EOT;
   neutral "Neutral dark cards & Forecast (no coloring)" <<<EOT
+  --USER-lesson: var(--USER-surface-4, #535353);
+  --USER-review: var(--USER-surface-4, #535353);
   --ED-forecast-header-bg: color-mix(in srgb, var(--USER-surface-3, #303030), var(--USER-surface-4, #535353) 35%);
   --ED-lesson-card-bg: var(--USER-surface-2, #282828);
   --ED-review-card-bg: var(--USER-surface-2, #282828);
@@ -72,6 +82,8 @@
   --ED-review-card-count-text: var(--USER-text-inv, #151515);
   EOT;
   custom "Custom single color (Header color picker)" <<<EOT
+  --USER-lesson: var(--USER-header-color, #303030);
+  --USER-review: var(--USER-header-color, #303030);
   --ED-forecast-header-bg: var(--USER-header-color, #303030);
   --ED-lesson-card-bg: var(--USER-header-color, #303030);
   --ED-review-card-bg: var(--USER-header-color, #303030);
@@ -90,6 +102,8 @@
   --ED-review-card-count-text: var(--USER-text-inv, #151515);
   EOT;
   semantic "Semantic pickers (Forecast / Lessons / Reviews)" <<<EOT
+  --USER-lesson: var(--ED-lesson-picker, #FF00AA);
+  --USER-review: var(--ED-review-picker, #00AAFF);
   --ED-forecast-header-bg: var(--USER-brand, #9c4644);
   --ED-lesson-card-bg: var(--USER-lesson, #FF00AA);
   --ED-review-card-bg: var(--USER-review, #00AAFF);
@@ -640,8 +654,10 @@
         --ED-custom-vocab: /*[[vocab_color]]*/;
         --USER-header-color: /*[[header_color]]*/;
         --USER-brand: /*[[brand_color]]*/;
-        --USER-lesson: /*[[lesson_color]]*/;
-        --USER-review: /*[[review_color]]*/;
+        --ED-lesson-picker: /*[[lesson_color]]*/;
+        --ED-review-picker: /*[[review_color]]*/;
+        --USER-lesson: var(--ED-lesson-picker, #FF00AA);
+        --USER-review: var(--ED-review-picker, #00AAFF);
         --USER-forecast-bar: /*[[forecast_bar_color]]*/;
         --USER-progress: /*[[progress_color]]*/;
         /*[[subject_palette]]*/
@@ -2905,8 +2921,10 @@
         --ED-custom-vocab: /*[[vocab_color]]*/;
         --USER-header-color: /*[[header_color]]*/;
         --USER-brand: /*[[brand_color]]*/;
-        --USER-lesson: /*[[lesson_color]]*/;
-        --USER-review: /*[[review_color]]*/;
+        --ED-lesson-picker: /*[[lesson_color]]*/;
+        --ED-review-picker: /*[[review_color]]*/;
+        --USER-lesson: var(--ED-lesson-picker, #FF00AA);
+        --USER-review: var(--ED-review-picker, #00AAFF);
         --USER-forecast-bar: /*[[forecast_bar_color]]*/;
         --USER-progress: /*[[progress_color]]*/;
         /*[[subject_palette]]*/
@@ -3137,8 +3155,10 @@
         --ED-custom-vocab: /*[[vocab_color]]*/;
         --USER-header-color: /*[[header_color]]*/;
         --USER-brand: /*[[brand_color]]*/;
-        --USER-lesson: /*[[lesson_color]]*/;
-        --USER-review: /*[[review_color]]*/;
+        --ED-lesson-picker: /*[[lesson_color]]*/;
+        --ED-review-picker: /*[[review_color]]*/;
+        --USER-lesson: var(--ED-lesson-picker, #FF00AA);
+        --USER-review: var(--ED-review-picker, #00AAFF);
         --USER-forecast-bar: /*[[forecast_bar_color]]*/;
         --USER-progress: /*[[progress_color]]*/;
         /*[[subject_palette]]*/
