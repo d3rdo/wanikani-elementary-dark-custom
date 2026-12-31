@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         WaniKani Elementary Dark
 @namespace    github.com/openstyles/stylus
-@version      3.1.27
+@version      3.1.28
 @preprocessor uso
 @license      MIT
 @description  Dark theme for the WaniKani domain (custom fork with canonical colors, contrast and widget controls)
@@ -105,26 +105,31 @@
   --USER-text: #eeeeee;
   --USER-text-grayed: #bbbbbb;
   --USER-text-hl: #c29354;
+  --USER-link: #4db8ff;
   EOT;
   very_low "Very low" <<<EOT
   --USER-text: #9a9a9a;
   --USER-text-grayed: #6e6e6e;
   --USER-text-hl: #8c6f4f;
+  --USER-link: #3f7a9f;
   EOT;
   low "Low" <<<EOT
   --USER-text: #bcbcbc;
   --USER-text-grayed: #8a8a8a;
   --USER-text-hl: #a9855c;
+  --USER-link: #468fbb;
   EOT;
   high "High" <<<EOT
   --USER-text: #ffffff;
   --USER-text-grayed: #d6d6d6;
   --USER-text-hl: #dfa860;
+  --USER-link: #66c4ff;
   EOT;
   maximum "Maximum" <<<EOT
   --USER-text: #ffffff;
   --USER-text-grayed: #f2f2f2;
   --USER-text-hl: #ffd27a;
+  --USER-link: #8ad4ff;
   EOT;
 }
 
@@ -831,9 +836,9 @@
         --color-review-forecast-increase-sign: var(--USER-text, #eeeeee);
         --color-review-forecast-bar: var(--USER-forecast-bar, #35a753);
         --color-billing-plan-background: var(--USER-surface-3, #303030);
-        --color-billing-plan-border: var(--USER-text-hl, #c29354);
-        --color-billing-plan-title-background: var(--USER-text-hl, #c29354);
-        --color-billing-plan-title-text: var(--USER-surface-3, #303030);
+        --color-billing-plan-border: var(--USER-surface-4, #535353);
+        --color-billing-plan-title-background: var(--USER-surface-4, #535353);
+        --color-billing-plan-title-text: var(--USER-text, #eeeeee);
         --color-billing-receipt-background-hover: var(--USER-surface-3, #303030);
         --color-billing-activation-error: var(--USER-alert, #9c4644);
         --color-lesson-picker-footer-background: var(--USER-surface-2, #282828);
@@ -1008,18 +1013,16 @@
         --color-extra-study-flashcard-subject: var(--USER-text, #eeeeee);
         --color-extra-study-flashcard-seperator: var(--USER-text, #eeeeee);
         --color-widget-gallery-description: var(--USER-text, #eeeeee);
-        --color-days-studied-content-border: var(--USER-brand, #9c4644);
+        --color-days-studied-content-border: #00A141;
         --color-days-studied-content-background: var(--USER-surface-3, #303030);
         --color-days-studied-digit-border: var(--USER-surface-4, #535353);
         --color-days-studied-digit-background: var(--USER-surface-2, #282828);
         --color-days-studied-digit: var(--USER-text, #eeeeee);
-        --color-days-studied-date: var(--USER-text, #eeeeee);
-        --color-days-studied-digit-filled-border: color-mix( in srgb,
-        var(--USER-brand, #9c4644),
-        white 25%);
-        --color-days-studied-digit-filled-background: var(--USER-brand, #9c4644);
-        --color-days-studied-digit-filled: var(--USER-text, #eeeeee);
-        --color-days-studied-date-label: var(--USER-text, #eeeeee);
+        --color-days-studied-date: #ffffff;
+        --color-days-studied-digit-filled-border: #317442;
+        --color-days-studied-digit-filled-background: #00A141;
+        --color-days-studied-digit-filled: #ffffff;
+        --color-days-studied-date-label: #D2EEDA;
         --color-widget-divider: var(--USER-surface-4, #535353);
         --color-heat-map-cell-level-0: var(--USER-surface-3, #303030);
         --color-heat-map-cell-level-4: color-mix(in srgb, var(--USER-brand, #9c4644), red 20%);
@@ -1278,9 +1281,16 @@
         filter: var(--USER-loading-filter, grayscale(100%) invert(1) hue-rotate(180deg) contrast(0.68));
     }
 
+    .site-footer-container--illustrated .footer--illustrated {
+        filter: var(--USER-footer-filter, invert(1));
+    }
+    .site-footer-container--illustrated .footer--illustrated .footer__content {
+        filter: var(--USER-footer-filter, invert(1));
+    }
     .footer__item--copyright {
-        filter: invert(1);
-        background-color: var(--USER-brand, #9c4644);
+        filter: none;
+        background-color: color-mix(in srgb, var(--USER-kanji, #FF00AA) 60%, transparent);
+        color: var(--USER-text, #eeeeee);
     }
 
     .subject-character--radical .subject-character__characters-text {
@@ -1634,8 +1644,9 @@
     .days-studied-widget.theme--pastel,
     .days-studied-widget.theme--candy,
     .days-studied-widget.theme--vintage {
-        --color-days-studied-content-border: var(--USER-brand, #9c4644);
-        --color-days-studied-digit-filled-background: var(--USER-brand, #9c4644);
+        --color-days-studied-content-border: #00A141;
+        --color-days-studied-digit-filled-background: #00A141;
+        --color-days-studied-digit-filled-border: #317442;
     }
 
     .study-streak-widget wk-svg-image {
@@ -2500,14 +2511,20 @@
     }
 
     .settings-link,
+    .settings-link:visited,
     #gravatar_profile_pic a:not(.wk-button--default),
-    #personal_access_token_frame a:not(.wk-button--default) {
-        color: var(--USER-text-hl, #c29354);
+    #gravatar_profile_pic a:not(.wk-button--default):visited,
+    #personal_access_token_frame a:not(.wk-button--default),
+    #personal_access_token_frame a:not(.wk-button--default):visited {
+        color: var(--USER-link, #4db8ff);
     }
     .settings-link:hover,
+    .settings-link:focus,
     #gravatar_profile_pic a:not(.wk-button--default):hover,
-    #personal_access_token_frame a:not(.wk-button--default):hover {
-        color: var(--USER-text-grayed, #bbbbbb);
+    #gravatar_profile_pic a:not(.wk-button--default):focus,
+    #personal_access_token_frame a:not(.wk-button--default):hover,
+    #personal_access_token_frame a:not(.wk-button--default):focus {
+        color: color-mix(in srgb, var(--USER-link, #4db8ff), white 30%);
     }
 
     #personal_access_token_frame .wk-code {
@@ -2524,9 +2541,11 @@
     .billing-receipts__receipt-link,
     .billing-receipts__receipt-link:visited,
     .billing-receipts__receipt-link:active,
-    .billing-receipts__receipt-link:focus,
+    .billing-receipts__receipt-link:focus {
+        color: var(--USER-link, #4db8ff);
+    }
     .billing-receipts__receipt-link:hover {
-        color: var(--USER-text-hl, #c29354);
+        color: color-mix(in srgb, var(--USER-link, #4db8ff), white 30%);
     }
 
     .billing-receipts li:nth-child(odd) a {
@@ -2538,11 +2557,11 @@
     }
     html:has(.wk-authentication) .wk-authentication a,
     html:has(.wk-authentication) .wk-authentication a:visited {
-        color: var(--USER-text-hl, #c29354);
+        color: var(--USER-link, #4db8ff);
     }
     html:has(.wk-authentication) .wk-authentication a:hover,
     html:has(.wk-authentication) .wk-authentication a:visited:hover {
-        color: var(--USER-text-grayed, #bbbbbb);
+        color: color-mix(in srgb, var(--USER-link, #4db8ff), white 30%);
     }
     /*[[wkof_mode]]*/
 
@@ -2804,5 +2823,237 @@
     html body #level-duration-old span {
         color: var(--USER-text-grayed, #bbbbbb) !important;
         text-shadow: none !important;
+    }
+}
+
+@-moz-document domain("blog.wanikani.com") {
+    :root {
+        --ED-custom-radical: /*[[radical_color]]*/;
+        --ED-custom-kanji: /*[[kanji_color]]*/;
+        --ED-custom-vocab: /*[[vocab_color]]*/;
+        --USER-header-color: /*[[header_color]]*/;
+        --USER-brand: /*[[brand_color]]*/;
+        --USER-lesson: /*[[lesson_color]]*/;
+        --USER-review: /*[[review_color]]*/;
+        --USER-forecast-bar: /*[[forecast_bar_color]]*/;
+        --USER-progress: /*[[progress_color]]*/;
+        /*[[subject_palette]]*/
+        /*[[header_mode]]*/
+        /*[[text_contrast]]*/
+    }
+
+    html:root {
+        --paper: var(--USER-surface-1, #151515);
+        --paper-sunk: var(--USER-surface-2, #282828);
+        --surface: var(--USER-surface-2, #282828);
+        --surface-warm: var(--USER-surface-2, #282828);
+        --bg-page: var(--USER-surface-1, #151515);
+        --bg-sunken: var(--USER-surface-2, #282828);
+        --surface-card: var(--USER-surface-2, #282828);
+        --surface-raised: var(--USER-surface-3, #303030);
+        --disc-fill: var(--USER-surface-3, #303030);
+
+        --ink: var(--USER-text, #eeeeee);
+        --ink-translucent: color-mix(in srgb, var(--USER-text, #eeeeee) 9%, transparent);
+        --ink-soft: var(--USER-text-grayed, #bbbbbb);
+        --ink-mute: color-mix(in srgb, var(--USER-text-grayed, #bbbbbb) 72%, var(--USER-surface-1, #151515));
+        --ink-faint: color-mix(in srgb, var(--USER-text-grayed, #bbbbbb) 45%, var(--USER-surface-1, #151515));
+
+        --hairline: var(--USER-surface-3, #303030);
+        --hairline-strong: var(--USER-surface-4, #535353);
+        --hairline-ink: var(--USER-text, #eeeeee);
+
+        --text-strong: var(--USER-text, #eeeeee);
+        --text-body: var(--USER-text, #eeeeee);
+        --text-secondary: var(--USER-text-grayed, #bbbbbb);
+        --text-muted: var(--USER-text-grayed, #bbbbbb);
+        --text-on-color: #fffef8;
+        --border-subtle: var(--hairline);
+        --border-default: var(--hairline-strong);
+        --border-strong: var(--USER-text, #eeeeee);
+
+        --link: var(--USER-text, #eeeeee);
+        --link-underline: var(--USER-kanji, #FF00AA);
+        --link-hover: var(--USER-kanji, #FF00AA);
+        --accent: var(--USER-kanji, #FF00AA);
+        --accent-ink: color-mix(in srgb, var(--USER-kanji, #FF00AA), white 35%);
+        --focus-ring: var(--USER-radical, #00AAFF);
+
+        --wk-blue: var(--USER-radical, #00AAFF);
+        --wk-pink: var(--USER-kanji, #FF00AA);
+        --wk-purple: var(--USER-vocab, #AA00FF);
+        --wk-blue-ink: color-mix(in srgb, var(--wk-blue), white 45%);
+        --wk-pink-ink: color-mix(in srgb, var(--wk-pink), white 45%);
+        --wk-purple-ink: color-mix(in srgb, var(--wk-purple), white 45%);
+        --wk-blue-tint: color-mix(in srgb, var(--wk-blue) 20%, var(--USER-surface-2, #282828));
+        --wk-pink-tint: color-mix(in srgb, var(--wk-pink) 20%, var(--USER-surface-2, #282828));
+        --wk-purple-tint: color-mix(in srgb, var(--wk-purple) 20%, var(--USER-surface-2, #282828));
+        --wk-blue-line: color-mix(in srgb, var(--wk-blue) 42%, var(--USER-surface-3, #303030));
+        --wk-pink-line: color-mix(in srgb, var(--wk-pink) 42%, var(--USER-surface-3, #303030));
+        --wk-purple-line: color-mix(in srgb, var(--wk-purple) 42%, var(--USER-surface-3, #303030));
+
+        --wk-amber: #e3bd3f;
+        --wk-amber-ink: #f6d96f;
+        --wk-amber-tint: color-mix(in srgb, #e3bd3f 18%, var(--USER-surface-2, #282828));
+        --wk-amber-line: color-mix(in srgb, #e3bd3f 42%, var(--USER-surface-3, #303030));
+        --durtle: #62a30f;
+        --durtle-deep: #9ed45a;
+        --durtle-tint: color-mix(in srgb, #62a30f 18%, var(--USER-surface-2, #282828));
+        --durtle-line: color-mix(in srgb, #62a30f 42%, var(--USER-surface-3, #303030));
+        --scenes: #5057d6;
+        --scenes-deep: #a6abff;
+        --scenes-tint: color-mix(in srgb, #5057d6 22%, var(--USER-surface-2, #282828));
+        --scenes-line: color-mix(in srgb, #5057d6 45%, var(--USER-surface-3, #303030));
+
+        --on-block: #fffef8;
+        --on-block-soft: rgba(255, 254, 248, 0.72);
+        --on-block-faint: rgba(255, 254, 248, 0.22);
+        --type-content: var(--wk-blue);
+        --type-product: var(--wk-purple);
+        --type-jobs: var(--wk-amber);
+        --type-news: var(--durtle);
+        --type-learning: var(--wk-pink);
+        --type-scenes: var(--scenes);
+    }
+
+    html .hue-neutral {
+        --c-solid: var(--USER-text, #eeeeee);
+        --c-ink: var(--USER-text, #eeeeee);
+        --c-tint: var(--USER-surface-3, #303030);
+        --c-line: var(--USER-surface-4, #535353);
+    }
+    .wk-filter.hue-neutral[aria-pressed="true"],
+    .wk-tag--solid.hue-neutral,
+    .wk-badge.hue-neutral {
+        color: var(--USER-text-inv, #151515);
+    }
+
+    .wk-homelogo img[src*="wanikani-blog-menu-logo.png"],
+    .wk-masthead__logo,
+    .wk-404__art,
+    .wk-filters__hint {
+        filter: invert(1);
+    }
+
+    ::selection {
+        background: color-mix(in srgb, var(--USER-kanji, #FF00AA) 38%, transparent);
+        color: var(--USER-text, #eeeeee);
+    }
+
+    .wk-btn--primary {
+        box-shadow: 0 3px 0 color-mix(in srgb, var(--USER-kanji, #FF00AA), black 35%);
+    }
+    .wk-btn--primary:active {
+        box-shadow: 0 1px 0 color-mix(in srgb, var(--USER-kanji, #FF00AA), black 35%);
+    }
+
+    .wk-search__box {
+        background: var(--USER-surface-2, #282828);
+        border-color: var(--USER-surface-4, #535353);
+        box-shadow: 0 3px 0 var(--USER-surface-3, #303030);
+    }
+    .wk-search__box:focus-within {
+        border-color: var(--USER-kanji, #FF00AA);
+        box-shadow: 0 3px 0 color-mix(in srgb, var(--USER-kanji, #FF00AA) 45%, var(--USER-surface-3, #303030));
+    }
+    .wk-search__input {
+        color: var(--USER-text, #eeeeee);
+    }
+    .wk-search__input::placeholder {
+        color: var(--ink-mute);
+    }
+
+    .wk-filter {
+        background: var(--USER-surface-2, #282828);
+        border-color: var(--USER-surface-4, #535353);
+        box-shadow: 0 3px 0 var(--USER-surface-3, #303030);
+        color: var(--USER-text-grayed, #bbbbbb);
+    }
+    .wk-filter:hover {
+        background: var(--USER-surface-3, #303030);
+        color: var(--USER-text, #eeeeee);
+    }
+    .wk-filter[aria-pressed="true"] {
+        color: #fffef8;
+        box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.35);
+    }
+    .wk-filter:active {
+        box-shadow: 0 1px 0 var(--USER-surface-3, #303030);
+    }
+
+    .wk-card {
+        background: var(--USER-surface-2, #282828);
+        border-color: var(--USER-surface-3, #303030);
+        box-shadow: none;
+    }
+    @media (hover: hover) {
+        .wk-card:hover {
+            border-color: var(--USER-surface-4, #535353);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+        }
+    }
+    .wk-card__date {
+        color: var(--ink-mute);
+    }
+    .wk-card__type {
+        color: var(--c-ink);
+        border-bottom-color: var(--c-line);
+    }
+    .wk-card__title {
+        color: var(--USER-text, #eeeeee);
+    }
+    .wk-card__excerpt {
+        color: var(--USER-text-grayed, #bbbbbb);
+    }
+    .wk-card:hover .wk-card__link {
+        color: var(--c-ink);
+    }
+
+    .wk-surface {
+        background: var(--USER-surface-2, #282828);
+        border-color: var(--USER-surface-3, #303030);
+        box-shadow: none;
+    }
+    .wk-back {
+        background: var(--USER-surface-2, #282828);
+        border-color: var(--USER-surface-4, #535353);
+        color: var(--USER-text, #eeeeee);
+        box-shadow: none;
+    }
+    .wk-back:hover {
+        border-color: var(--USER-text, #eeeeee);
+    }
+    .wk-back--rss {
+        background: transparent;
+        border-color: transparent;
+    }
+    .wk-back--rss:hover {
+        color: var(--wk-blue-ink);
+    }
+    .wk-loadmore .wk-btn.is-done {
+        background: var(--USER-surface-2, #282828);
+        color: var(--ink-faint);
+        border-color: var(--USER-surface-3, #303030);
+    }
+
+    .wk-band {
+        background-color: color-mix(in srgb, var(--c-solid) 72%, var(--USER-surface-1, #151515));
+    }
+    .wk-band__title {
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    }
+
+    .wk-footer {
+        border-top-color: var(--USER-surface-3, #303030);
+    }
+    .wk-avatar {
+        background: var(--wk-pink-tint);
+        color: var(--wk-pink-ink);
+    }
+    .wk-ring__gap {
+        background: var(--USER-surface-1, #151515);
+    }
+    .wk-ring__disc {
+        background: var(--USER-surface-3, #303030);
     }
 }
