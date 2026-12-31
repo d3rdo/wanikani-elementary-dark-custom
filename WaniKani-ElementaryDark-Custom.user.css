@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         WaniKani Elementary Dark
 @namespace    github.com/openstyles/stylus
-@version      3.1.28
+@version      3.1.29
 @preprocessor uso
 @license      MIT
 @description  Dark theme for the WaniKani domain (custom fork with canonical colors, contrast and widget controls)
@@ -781,9 +781,9 @@
         --color-button-synonym-active-border: transparent;
         --color-button-synonym-active-text: var(--USER-text-inv, #151515);
         --color-button-synonym-active-text-shadow: none;
-        --color-code-text: var(--USER-alert, #9c4644);
-        --color-code-background: var(--USER-text, #eeeeee);
-        --color-code-border: var(--USER-alert, #9c4644);
+        --color-code-text: var(--USER-text, #eeeeee);
+        --color-code-background: var(--USER-surface-3, #303030);
+        --color-code-border: var(--USER-surface-4, #535353);
         --color-input-text: var(--USER-text, #eeeeee);
         --color-input-background: var(--USER-surface-2, #282828);
         --color-input-border: var(--USER-surface-2, #282828);
