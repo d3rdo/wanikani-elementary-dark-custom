@@ -2,7 +2,7 @@
 
 customized dark theme for [wanikani](https://www.wanikani.com), based on [everesh/wanikani-elementary-dark](https://github.com/Everesh/WaniKani-ElementaryDark).
 
-also supports the official blog at [blog.wanikani.com](https://blog.wanikani.com) with the same dark surfaces, palette and contrast settings.
+also supports the official blog at [blog.wanikani.com](https://blog.wanikani.com), the knowledge base at [knowledge.wanikani.com](https://knowledge.wanikani.com), plus `/privacy` and `/terms` pages, with the same dark surfaces, palette and contrast settings.
 
 ## features
 
@@ -22,6 +22,7 @@ also supports the official blog at [blog.wanikani.com](https://blog.wanikani.com
   - wanikani open framework scripts menu & settings dialogs
 - dark dropdown carets in global header (levels, account, help, subject menus)
 - dark theme for blog.wanikani.com (cards, article band, prose, filters, inverted line-art logos)
+- dark theme for knowledge.wanikani.com, `/privacy`, `/terms`, contact links, and dark front chat widget
 
 ## install
 

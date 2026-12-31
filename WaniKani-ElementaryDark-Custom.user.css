@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         WaniKani Elementary Dark
 @namespace    github.com/openstyles/stylus
-@version      3.1.29
+@version      3.1.30
 @preprocessor uso
 @license      MIT
 @description  Dark theme for the WaniKani domain (custom fork with canonical colors, contrast and widget controls)
@@ -2563,6 +2563,78 @@
     html:has(.wk-authentication) .wk-authentication a:visited:hover {
         color: color-mix(in srgb, var(--USER-link, #4db8ff), white 30%);
     }
+    /* ===== Plain content pages (contact / privacy / terms / Front Chat) ===== */
+    .site-content-container .container p a:not([class]),
+    .site-content-container .container li a:not([class]),
+    .site-content-container a[href^="mailto:"],
+    .site-content-container a[href*="twitter.com"],
+    .wk-text a:not([class]),
+    .wrapper a {
+        color: var(--USER-link, #4db8ff);
+    }
+    .site-content-container .container p a:not([class]):visited,
+    .site-content-container .container li a:not([class]):visited,
+    .site-content-container a[href^="mailto:"]:visited,
+    .site-content-container a[href*="twitter.com"]:visited,
+    .wk-text a:not([class]):visited,
+    .wrapper a:visited {
+        color: var(--USER-link, #4db8ff);
+    }
+    .site-content-container .container p a:not([class]):hover,
+    .site-content-container .container li a:not([class]):hover,
+    .site-content-container a[href^="mailto:"]:hover,
+    .site-content-container a[href*="twitter.com"]:hover,
+    .wk-text a:not([class]):hover,
+    .wrapper a:hover {
+        color: color-mix(in srgb, var(--USER-link, #4db8ff), white 30%);
+    }
+    .site-content-container input[type=file]::file-selector-button {
+        background-color: var(--USER-surface-3, #303030);
+        color: var(--USER-text, #eeeeee);
+        border: 1px solid var(--USER-surface-4, #535353);
+        border-radius: 4px;
+        padding: 4px 10px;
+        margin-right: 8px;
+        cursor: pointer;
+    }
+    html:has(> body > .wrapper) {
+        background-color: var(--USER-surface-1, #151515);
+    }
+    body:has(> .wrapper) {
+        background-color: var(--USER-surface-1, #151515);
+        color: var(--USER-text, #eeeeee);
+    }
+    .wrapper {
+        color: var(--USER-text, #eeeeee);
+    }
+    .wrapper h1,
+    .wrapper h2,
+    .wrapper h3,
+    .wrapper h4,
+    .wrapper p,
+    .wrapper li,
+    .wrapper td,
+    .wrapper th,
+    .wrapper strong {
+        color: var(--USER-text, #eeeeee);
+    }
+    .wrapper h2:before {
+        background-color: var(--USER-surface-4, #535353);
+    }
+    .wrapper h3 {
+        border-bottom-color: var(--USER-surface-4, #535353);
+    }
+    .wrapper tr {
+        border-bottom-color: var(--USER-surface-3, #303030);
+    }
+    .wrapper .short-version {
+        background-color: color-mix(in srgb, var(--USER-link, #4db8ff) 15%, var(--USER-surface-2, #282828));
+        border: 1px solid color-mix(in srgb, var(--USER-link, #4db8ff) 35%, var(--USER-surface-3, #303030));
+    }
+    #front-chat-iframe {
+        filter: invert(0.92) hue-rotate(180deg);
+    }
+
     /*[[wkof_mode]]*/
 
     /* ===== Extension compatibility: WaniKani Open Framework scripts menu ===== */
@@ -3055,5 +3127,226 @@
     }
     .wk-ring__disc {
         background: var(--USER-surface-3, #303030);
+    }
+}
+
+@-moz-document domain("knowledge.wanikani.com") {
+    :root {
+        --ED-custom-radical: /*[[radical_color]]*/;
+        --ED-custom-kanji: /*[[kanji_color]]*/;
+        --ED-custom-vocab: /*[[vocab_color]]*/;
+        --USER-header-color: /*[[header_color]]*/;
+        --USER-brand: /*[[brand_color]]*/;
+        --USER-lesson: /*[[lesson_color]]*/;
+        --USER-review: /*[[review_color]]*/;
+        --USER-forecast-bar: /*[[forecast_bar_color]]*/;
+        --USER-progress: /*[[progress_color]]*/;
+        /*[[subject_palette]]*/
+        /*[[header_mode]]*/
+        /*[[text_contrast]]*/
+    }
+
+    html, body {
+        background: var(--USER-surface-1, #151515);
+        color: var(--USER-text, #eeeeee);
+    }
+    body {
+        color: var(--USER-text, #eeeeee);
+    }
+    h1, h2, h3, h4, h5, h6 {
+        color: var(--USER-text, #eeeeee);
+    }
+    h2, h2 a, h2:hover, h2 a:hover {
+        color: var(--USER-text, #eeeeee);
+    }
+    a {
+        color: var(--USER-link, #4db8ff);
+    }
+    a:hover,
+    a[role=link]:hover {
+        color: color-mix(in srgb, var(--USER-link, #4db8ff), white 30%);
+    }
+    a[role=link]:focus {
+        outline-color: var(--USER-text, #eeeeee);
+    }
+    hr {
+        border-top-color: var(--USER-surface-4, #535353);
+    }
+    blockquote {
+        border-left-color: var(--USER-surface-4, #535353);
+    }
+    blockquote small {
+        color: var(--USER-text-grayed, #bbbbbb);
+    }
+    mark {
+        background-color: color-mix(in srgb, var(--USER-kanji, #FF00AA) 40%, transparent);
+        color: var(--USER-text, #eeeeee);
+    }
+    kbd {
+        background: var(--USER-surface-3, #303030);
+        color: var(--USER-text, #eeeeee);
+        border-color: var(--USER-surface-4, #535353);
+        text-shadow: none;
+        box-shadow: none;
+    }
+    code, pre, tt, .highlight {
+        background-color: var(--USER-surface-3, #303030);
+        color: var(--USER-text, #eeeeee);
+        border: 1px solid var(--USER-surface-4, #535353);
+    }
+    .count,
+    .listing a .length,
+    .listing a p {
+        color: var(--USER-text-grayed, #bbbbbb);
+    }
+
+    header {
+        background: color-mix(in srgb, var(--USER-radical, #00AAFF) 72%, var(--USER-surface-1, #151515));
+        color: #fff;
+    }
+    header nav a,
+    header nav a:hover {
+        color: #fff;
+    }
+    .hero_search h1 {
+        color: #fff;
+    }
+    .hero_search p {
+        color: rgba(255, 254, 248, 0.85);
+    }
+    header nav input[type=search],
+    .hero_search input[type=search],
+    input[type=text],
+    input[type=email],
+    input[type=search] {
+        background: var(--USER-surface-2, #282828);
+        color: var(--USER-text, #eeeeee);
+        border-color: var(--USER-surface-4, #535353);
+    }
+    input::placeholder,
+    header input::placeholder,
+    .hero_search input::placeholder {
+        color: var(--USER-text-grayed, #bbbbbb);
+    }
+    header form svg,
+    header nav svg,
+    .hero_search form svg {
+        fill: var(--USER-text-grayed, #bbbbbb);
+    }
+    input[type=submit] {
+        background: var(--USER-kanji, #FF00AA);
+        color: #fff;
+    }
+
+    .content {
+        background: var(--USER-surface-1, #151515);
+        color: var(--USER-text, #eeeeee);
+    }
+    .banner--getting-started {
+        background-color: #ffb52e;
+    }
+    .banner--getting-started:after {
+        background-color: var(--USER-surface-1, #151515);
+    }
+    .banner--getting-started h2,
+    .banner--getting-started a {
+        color: #151515;
+    }
+
+    .category h3 a {
+        color: var(--USER-text, #eeeeee);
+    }
+    .category h3 a:hover {
+        color: var(--USER-link, #4db8ff);
+    }
+    .category li a svg,
+    .listing a .icon svg {
+        fill: var(--USER-link, #4db8ff);
+    }
+    .category li a:hover svg,
+    .listing a:hover svg {
+        fill: var(--USER-text, #eeeeee);
+    }
+    .listing a:hover h3 {
+        color: var(--USER-link, #4db8ff);
+    }
+
+    .tutorial .sidebar a {
+        color: var(--USER-text-grayed, #bbbbbb);
+    }
+    .tutorial .sidebar a.active {
+        color: var(--USER-text, #eeeeee);
+    }
+    .tutorial .sidebar a:hover {
+        color: var(--USER-link, #4db8ff);
+    }
+    .tutorial-content img {
+        box-shadow: none;
+        border: 1px solid var(--USER-surface-4, #535353);
+    }
+    .tutorial-share a,
+    .sharing a {
+        color: var(--USER-text-grayed, #bbbbbb);
+    }
+    .tutorial-share a:hover,
+    .sharing a:hover {
+        color: var(--USER-text, #eeeeee);
+    }
+    .tutorial-share svg {
+        fill: var(--USER-text-grayed, #bbbbbb);
+    }
+    .tutorial-share a:hover svg {
+        fill: var(--USER-link, #4db8ff);
+    }
+    .resources {
+        background: var(--USER-surface-2, #282828);
+        border-color: var(--USER-surface-3, #303030);
+    }
+    .tutorial-series {
+        background-color: var(--USER-surface-2, #282828);
+    }
+    .tutorial-series li a:before {
+        color: var(--USER-surface-4, #535353);
+    }
+    .tutorial-series li.active a:before {
+        color: var(--USER-text-grayed, #bbbbbb);
+    }
+    .tutorial-series li a:after {
+        background: var(--USER-surface-4, #535353);
+    }
+    .faq li a {
+        color: var(--USER-text-grayed, #bbbbbb);
+        border-bottom-color: var(--USER-surface-3, #303030);
+    }
+    .faq li a:hover {
+        color: var(--USER-text, #eeeeee);
+    }
+
+    .modalDialog > div {
+        background: var(--USER-surface-2, #282828);
+        color: var(--USER-text, #eeeeee);
+    }
+    .modalDialog h2 {
+        background: var(--USER-surface-3, #303030);
+        color: var(--USER-text, #eeeeee);
+    }
+
+    footer {
+        background: var(--USER-surface-2, #282828);
+        color: var(--USER-text, #eeeeee);
+        border-top: 1px solid var(--USER-surface-4, #535353);
+    }
+    footer .copyright {
+        color: var(--USER-text-grayed, #bbbbbb);
+    }
+    footer a {
+        color: var(--USER-text, #eeeeee);
+    }
+    footer svg {
+        fill: var(--USER-text-grayed, #bbbbbb);
+    }
+
+    #front-chat-iframe {
+        filter: invert(0.92) hue-rotate(180deg);
     }
 }
