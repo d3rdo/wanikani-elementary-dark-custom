@@ -18,7 +18,7 @@ customized dark theme for [wanikani](https://www.wanikani.com), based on [everes
   - advanced context sentence (recognized kanji highlights follow selected palette/contrast)
   - level duration 2 (removes white text-shadow)
   - wanikani open framework scripts menu & settings dialogs
-- dark account dropdown caret in global header
+- dark dropdown carets in global header (levels, account, help, subject menus)
 
 ## install
 
